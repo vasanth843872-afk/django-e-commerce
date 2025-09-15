@@ -1,0 +1,101 @@
+{%extends 'base.html'%}
+{%block head%}
+<style>
+  .body {
+    background-color: white;
+  }
+</style>
+{%endblock head%}
+{%block content%}
+
+
+
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'products' %}">Home</a></li>
+    <li class="breadcrumb-item"><a href="{%url 'category' %}">categories</a></li>
+    <li class="breadcrumb-item active" aria-current="page">products</li>
+  </ol>
+</nav>
+
+
+<div class="container bg-light" style="margin-top:95px;">
+  <div class="row">
+    <div class="col" style="border:1px solid black;border-right:none">
+      <img src="{{item.product.img.url}}" style="height:250px;margin-left:120px;width:250px;margin-top:40px">
+      <span style="position:fixed;margin-left:-380px;font-weight:bold;font-size:40px;COLOR:red"></span>
+      <SPAN
+        style="position:fixed;margin-top:340px;margin-left:50px;font-weight:bold;font-size:40px;COLOR:DARKGREEN"></SPAN>
+    </div>
+    <div class="col pb-3" style="border:1px solid black">
+
+      <h1 class=" text-success">{{item.product}}</h1>
+      <p class="">{{item.product.description}}</p>
+
+      
+      
+      
+
+   
+
+
+
+
+
+
+      {%if user.is_authenticated%}
+
+      <form class="row g-3  " method="POST" action="{% url 'place_order_page' item.id   %}" onsubmit="return message()">
+
+        {%else%}
+        <form class="row g-3  " method="POST" action="{% url 'place_order_page'  %}">
+
+          {%endif%}
+          {%csrf_token%}
+
+
+          <div class="col-12 ">
+            <label for="inputAddress" class="form-label">Address</label>
+            <input type="text" class="form-control" id="inputAddress" placeholder="current address "
+              style="border:1px solid black" name="address" required>
+          </div>
+          <br>
+          <br>
+          <div class="row">
+          <div class="col-6">
+            <br>
+            <label for="inputCity" class="form-label">Phone</label>
+            <input type="tel" class="form-control" id="inputCity" pattern="[0-9]{10}" maxlength="10"
+              placeholder="eg.98273619" style="border:1px solid black" reqiured name="phone" required>
+          </div>
+        
+         
+          </div>
+          <br>
+          <br>
+          <div class="col-6">
+            <button class="btn btn-success">Buy now</button>
+          </div>
+
+        </form>
+
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function message() {
+    alert("Your Order Has Been Placed !")
+  }
+
+  function decreases(){
+    document.getElementById("decrease").stepDown(1)
+  }
+  function increases(){
+    document.getElementById("decrease").stepUp(1)
+  }
+</script>
+
+{%endblock content%}

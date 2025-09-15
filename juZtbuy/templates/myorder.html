@@ -1,0 +1,73 @@
+{%extends 'base.html' %}
+{%block content%}
+<h1 class="text-center my-4  fw-bold">My Orders</h1>
+<hr>
+
+<div class="container">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="{%url 'products' %}">Home</a></li>
+              
+              <li class="breadcrumb-item active" aria-current="page">Myorders</li>
+            </ol>
+          </nav>
+        </div>
+
+
+    <table class="table table-borderless">
+        <thead>
+            <tr>
+                <th scope="col" style="font-size:30px">Product</th>
+                <th scope="col" style="font-size:30px">Price</th>
+                <th scope="col text-center" style="font-size:30px;text-align:center">Quantity</th>
+                <th scope="col" style="font-size:30px">Ordered_at</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            {%for i in orders%}
+
+            <form action="{% url 'cancel' i.id %}">
+                <tr>
+                    <td>{{i.product}}</td>
+                    <td class="text-primary fw-bold">₹{{i.original_price}}</td>
+                    <td class="text-success fw-bold text-center">{{i.quantity}}</td>
+
+                    <td>{{i.date}}</td>
+                    <td class="border-0"><button class="btn btn-danger" onclick="cancel()">Cancel Order</button></td>
+                </tr>
+                
+           
+            {%empty%}
+            <tr>
+                <td colspan=5 class="text-center fw-bold">
+                    <div class="d-flex justify-content-center align-items-center" style="height:60vh;">
+                        <span class="fw-bold  text-muted" style="font-size:24px;">No Items found</span>
+                    </div>
+                </td>
+            </tr>
+
+            {%endfor%}
+            
+
+
+        </form>
+
+        </tbody>
+
+    </table>
+
+</div>
+{%endblock content%}
+
+
+
+{%block script%}
+
+    function cancel() {
+        return alert("Order has been Cancelled !!")
+    }
+
+
+{%endblock script%}

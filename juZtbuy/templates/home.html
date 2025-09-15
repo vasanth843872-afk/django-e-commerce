@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   
+       
+    <style>
+      .iimg{
+        height:100vh
+      }
+      .slider{
+        margin-bottom: 200px;
+        margin-left: -100px;
+        margin-right:0px;
+      }
+      .back{
+        background-color: transparent;
+        
+      }
+      
+    
+    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    
+{%load static%}
+
+
+
+
+<nav class="navbar navbar-expand-lg back text-light fixed-top">
+  <div class="container-fluid text-light">
+   
+   
+    <a class="navbar-brand itext me-1 ms-2" href="#" style="font-size:25px;color:white ">ju<span style="color:red;font-weight:bold">Z</span>tbuy</a>
+    <i class="fa-brands fa-font-awesome" style="margin-top:4px;font-size:25px;margin-right:25px;"></i>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto ">
+        {%if user.is_authenticated%}
+        <li class="nav-item">
+          <div class="col-auto">
+            
+            <button type="submit" class="btn btn-primary mt-2 px-4 me-4 " style="border-radius:25px;"><a style="color:white;text-decoration:none" href="{%url 'logout' %}"><i class="fa-regular fa-circle-user me-1"></i>Logout</a></button>
+          </div>
+        </li>
+       {%else%}
+        
+        <li class="nav-item">
+          <div class="col-auto">
+            
+            <button type="submit" class="btn btn-primary mt-2 px-4 me-4 " style="border-radius:25px;"><a style="color:white;text-decoration:none" href="{%url 'login' %}"><i class="fa-regular fa-circle-user me-1"></i>login</a></button>
+          </div>
+        </li>
+          
+        <li class="nav-item">
+          <div class="col-auto">
+            <button type="submit" class="btn btn-primary mt-2 px-4 ps-4 ms-4 text-center" style="border-radius:25px;"><a style="text-decoration:none;color:white" href="{%url 'register'%}"><i class="fa-regular fa-circle-up me-1"></i>Register</a></button>
+          </div>
+        </li>
+        {%endif%}
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+<div id="carouselExampleCaptions" class="carousel slide ">
+  
+  <div class="carousel-inner anav">
+    <div class="carousel-item active">
+      <img src="{% static 'img\homepage\img5.jpg' %}" class="d-block w-100 iimg" alt="...">
+      <div class="carousel-caption d-none d-md-block slider ">
+        <h1><span style="color:red">juZt</span><span style="color:yellow">Buy</span></h1>
+        <p><span style="color:yellow;font-weight:bold">Just</span>  Only One Simple Step  To  <span style="color:red;font-weight:bold">Buy</span></p>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-primary mb-3 px-4" ><a href="{% url 'products' %}" style="text-decoration:none;color:white">Explore</a></button>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'img\homepage\img4.jpg' %}" class="d-block w-100 iimg" alt="...">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Second slide label</h5>
+        <p>Some representative placeholder content for the second slide.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'img\homepage\img4.jpg' %}" class="d-block w-100 iimg" alt="...">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Third slide label</h5>
+        <p>Some representative placeholder content for the third slide.</p>
+      </div>
+    </div>
+  </div>
+ 
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

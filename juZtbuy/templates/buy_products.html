@@ -1,0 +1,106 @@
+{%extends 'base.html'%}
+{%block head%}
+<style>
+  .body {
+    background-color: white;
+  }
+</style>
+{%endblock head%}
+{%block content%}
+
+
+
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'products' %}">Home</a></li>
+    <li class="breadcrumb-item"><a href="{%url 'category' %}">categories</a></li>
+    <li class="breadcrumb-item active" aria-current="page">products</li>
+  </ol>
+</nav>
+
+
+<div class="container bg-light" style="margin-top:95px;">
+  <div class="row">
+    <div class="col" style="border:1px solid black;border-right:none">
+      <img src="{{product.img.url}}" style="height:250px;margin-left:120px;width:250px;margin-top:70px">
+      <span style="position:fixed;margin-left:-380px;font-weight:bold;font-size:40px;COLOR:red"></span>
+      <SPAN
+        style="position:fixed;margin-top:340px;margin-left:50px;font-weight:bold;font-size:40px;COLOR:DARKGREEN"></SPAN>
+    </div>
+    <div class="col pb-3" style="border:1px solid black">
+
+      <h1 class=" text-success text-center">{{product.name}}</h1>
+      <p class=" text-center">{{product.description}}</p>
+      <br>
+      <span style="color:red;font-size:25px" class="large">original price:<s>₹{{product.original_price}}</s></span>
+      <span style="color:blue;font-size:25px" class="float-end"><b>offer price:₹{{product.offer_price}}</b></span>
+      <br>
+      <br>
+      <P class="text-center">
+      <label class="form-label text-center" >Quantity</label></P>
+
+      <form class="row g-3  " method="POST" action="{% url 'order' product.id %}" onsubmit="return message()">
+
+      <div class="text-center">
+        <button type="button" class=" btn btn-danger text-center " style="width:40px;padding:none;border-radius:50%"
+          onclick="decreases()">-</button>
+        <input type="number" class=" text-center" min="1" max="20"
+          style="border:1px solid black;width:100px;height:35px;border-radius:10px;text-align:center;"
+          name="quantity" id="decrease" required readonly value="1">
+        <button type="button" class=" btn btn-success text-center " style="width:40px;border-radius:50%"
+          onclick="increases()">+</button>
+       </div>
+       <div class="col-6 mt-4"><span class="text-success fw-bold mt-2">100% TRUSTED COMPANY</span>
+       </div>
+          <div class="col-6">
+        <button class="btn btn-success float-end" style="margin-right:0px">Buy now</button>
+      </div>
+     
+
+      {%if user.is_authenticated%}
+
+      
+
+        {%else%}
+        <form class="row g-3  " method="POST" action="{% url 'order' product.id %}">
+
+          {%endif%}
+          {%csrf_token%}
+
+
+
+          
+
+
+           
+              
+
+             
+                
+            </div>
+          </div>
+          
+         
+
+        </form>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<script>
+  function message() {
+    alert("Your Order Has Been Placed !")
+  }
+
+  function decreases() {
+    document.getElementById("decrease").stepDown(1)
+  }
+  function increases() {
+    document.getElementById("decrease").stepUp(1)
+  }
+</script>
+
+{%endblock content%}

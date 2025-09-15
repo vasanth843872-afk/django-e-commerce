@@ -1,0 +1,137 @@
+{% extends 'base.html'%}
+{%block head%}
+<style>
+  .card-title {
+    text-align: center;
+  }
+
+  .card-group {
+    outline: none
+  }
+
+  .mar {
+    margin-left: 5px;
+    margin-bottom: 1px;
+  }
+
+  .card:hover .card-body {
+    color: blue;
+    transform: translateY(-10px);
+    transition: 0.3s ease;
+  }
+</style>
+{%load static%}
+
+{%endblock head%}
+{%block content%}
+
+
+
+<div id="carouselExampleIndicators" class="carousel slide mt-0">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+      aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+      aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+      aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <a href="/buy_products/Samsung%20Galaxy%20A35%205G">
+        <img src="{% static 'img/homepage/1ed501973cfe7bce.webp' %}" class="d-block w-100" alt="...">
+      </a>
+    </div>
+    <div class="carousel-item">
+      <a href="/category_products/Mattresses">
+      <img src="{% static 'img\homepage\1338bd4fc60390d8.webp' %}" class="d-block w-100" alt="...">
+    </a>
+    </div>
+    <div class="carousel-item">
+      <a href="/buy_products/Samsung%20Galaxy%20S24">
+        <img src="{% static 'img/homepage/36df8629045f3cfb.webp' %}" class="d-block w-100" alt="...">
+      </a>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+
+<br>
+
+<div class="container-fluid" style="margin-top:15px;">
+  <div class="card-group new ms-3">
+    <div class="row ">
+      {% for i in product%}
+      <div class="col-lg-3 col-md-6 col-sm-6 my-2 ">
+        <div class="card ">
+          <img src="{{i.img.url}}" class="card-img-top  p-3 my-2 " alt="..."
+            style="height:150px;width:150px;object-fit:center;object-position:center;margin-left:60px; ">
+          <div class="card-body border-1">
+
+            <h5 class="card-title" style="font-weight:bold;font-size:20px ">{{i.name}} </h5>
+            <p class="card-text text-center"><small class="text-body-secondary">{{i.description}}</small></p>
+
+            <div class="col-6">
+
+              <button type="button" class="btn btn-success" style="font-size:10px;padding: 0 5px;">
+                {{i.ratings}}<span class="fa-solid fa-star" style="font-size:10px"></span>
+              </button>
+              <span style="font-size:10px;color:black;padding-bottom:15px">Honest Ratings</span>
+            </div>
+            <div class="col-6 ">
+              <span style="font-size:10px;color:green;padding-left:12px">100% qualified product</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-6 pt-1 m">
+              <span style="font-weight:bold;font-size:25px">₹{{i.original_price}}</span>
+
+
+              <span class="p-2" style="font-size:15px;color:red"><s>₹{{i.offer_price}}</s></span>
+            </div>
+            
+              <div class="col-2 pt-1 pb-3">
+              <a href="{% url 'buy_products' i.id %}">
+                <span class=""><button type="button" class="btn btn-primary"
+                    style="margin-right:10px;padding:10 25px;">Buy</button></span>
+              </a>
+            </div>
+            <div class="col-4 pt-1 pb-3">
+              <a href="{% url 'cart_products' i.id %}" style="text-decoration:none;text:white">
+                <button type="button" class="btn btn-danger"
+                    style="margin-right:10px;padding:10 25px;">Cart</button>
+              </a>
+            </div>
+           
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+
+    
+  </div>
+
+
+</div>
+
+
+
+
+
+
+
+
+{%endblock content%}

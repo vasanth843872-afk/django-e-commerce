@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-center my-4 fw-bold">My Cart</h1>
+<hr>
+
+<div class="container">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'products' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Mycart</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Batch Order Form -->
+  <form method="POST" action="{% url 'place_all_orders' %}">
+    {% csrf_token %}
+    <table class="table table-borderless">
+      <thead>
+        <tr>
+          <th style="font-size:30px">Product</th>
+          <th style="font-size:30px">Price</th>
+          <th style="font-size:30px;text-align:center">Quantity</th>
+          <th style="font-size:30px">Total</th>
+          
+         
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for i in orders %}
+        <tr class="cart-row">
+          <td style="font-size:30px;">{{ i.product }}</td>
+          <td style="font-size:30px;">₹<span class="price" style="font-size:30px;">{{ i.original_price }}</span></td>
+          <td class="text-center">
+            <button type="button" class="minus" style="border:none;background:white;color:red;font-weight:bold;font-size:30px;width:50px;">-</button>
+            <input type="number" class="quantity" value="1" min="1" max="20" readonly style="width:50px;height:25px;text-align:center;border-radius:10px;border:1px solid black;" name="quantity_{{ i.id }}">
+            <button type="button" class="plus" style="border:none;background:white;color:green;font-weight:bold;font-size:25px;width:50px;">+</button>
+          </td>
+          <td class="total fw-bold text-primary" style="font-size:28px;">₹{{ i.original_price }}</td>
+          
+          <td>
+            <!-- Single Item Buy Button -->
+            <form method="POST" action="{% url 'place_order_page' i.id %}" style="display:inline;">
+              {% csrf_token %}
+              <input type="hidden" name="quantity" value="1" class="single-quantity-{{ i.id }}">
+              <button type="submit" class="btn btn-success px-4">Buy</button>
+            </form>
+
+            <!-- Cancel Button -->
+            <button type="button" class="btn btn-danger" onclick="cancel()">Cancel</button>
+          </td>
+        </tr>
+        {% endfor %}
+
+        {% if empty %}
+        <tr>
+          <td colspan="6" class="text-center fw-bold">
+            <div class="d-flex justify-content-center align-items-center" style="height:60vh;">
+              <span class="text-muted" style="font-size:24px;">No Items found</span>
+            </div>
+          </td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+<br>
+<br>
+    <div class="text-center">
+      <button type="submit" class="btn btn-success px-4" onclick="place()">Place All Orders</button>
+    </div>
+  </form>
+</div>
+{% endblock content %}
+
+{% block script %}
+function cancel() {
+  alert("Item has been Removed !!");
+}
+
+function place() {
+  alert("Order has been Placed !!");
+}
+
+document.querySelectorAll(".cart-row").forEach(row => {
+  const priceSpan = row.querySelector(".price");
+  const quantityInput = row.querySelector(".quantity");
+  const totalCell = row.querySelector(".total");
+  const plusBtn = row.querySelector(".plus");
+  const minusBtn = row.querySelector(".minus");
+
+  if (!priceSpan || !quantityInput || !totalCell || !plusBtn || !minusBtn) {
+    console.warn("Missing element in row:", row);
+    return;
+  }
+
+  const price = parseFloat(priceSpan.textContent);
+
+  function updateTotal() {
+    const quantity = parseInt(quantityInput.value);
+    totalCell.textContent = "₹" + (price * quantity);
+
+    // Update hidden input in the single item Buy form
+    const buyFormQuantity = row.querySelector('form input.single-quantity-' + row.dataset.itemId);
+    if (buyFormQuantity) {
+      buyFormQuantity.value = quantity;
+    }
+  }
+
+  plusBtn.addEventListener("click", () => {
+    quantityInput.stepUp();
+    updateTotal();
+  });
+
+  minusBtn.addEventListener("click", () => {
+    quantityInput.stepDown();
+    updateTotal();
+  });
+
+  updateTotal();
+});
+{% endblock script %}
